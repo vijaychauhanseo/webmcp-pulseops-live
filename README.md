@@ -19,7 +19,7 @@ This project demonstrates a production-style browser workflow where an agent can
 
 ## Requirements
 
-See `/Users/vijaychauhan/Documents/New project/REQUIREMENTS.md` for full setup matrix.
+See `REQUIREMENTS.md` for full setup matrix.
 
 Quick requirements:
 
@@ -31,7 +31,8 @@ Quick requirements:
 ## Run locally
 
 ```bash
-cd "/Users/vijaychauhan/Documents/New project"
+git clone https://github.com/vijaychauhanseo/webmcp-pulseops-live.git
+cd webmcp-pulseops-live
 python3 -m http.server 8080
 ```
 
@@ -73,10 +74,10 @@ Expected result:
 
 ## Project structure
 
-- `/Users/vijaychauhan/Documents/New project/index.html` -> WebMCP declarative tool forms + UI shell
-- `/Users/vijaychauhan/Documents/New project/styles.css` -> realtime dashboard design system
-- `/Users/vijaychauhan/Documents/New project/script.js` -> stream engine, KPI logic, tool handlers
-- `/Users/vijaychauhan/Documents/New project/assets/pulseops-realtime-screenshot.png` -> app screenshot
+- `index.html` -> WebMCP declarative tool forms + UI shell
+- `styles.css` -> realtime dashboard design system
+- `script.js` -> stream engine, KPI logic, tool handlers
+- `assets/pulseops-realtime-screenshot.png` -> app screenshot
 
 ## Notes for beta testers
 
@@ -86,4 +87,4 @@ Expected result:
 
 ## License
 
-MIT (see `/Users/vijaychauhan/Documents/New project/LICENSE`).
+MIT (see `LICENSE`).
