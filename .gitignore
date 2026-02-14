@@ -1,0 +1,20 @@
+# OS/editor
+.DS_Store
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+
+# Local server/temp logs
+*.log
+/tmp/
+
+# Keep repo focused on realtime tool (exclude carousel artifacts)
+linkedin-carousel.html
+linkedin-carousel.css
+export-carousel.js
+export-carousel-png.py
+carousel-exports/
+skills/

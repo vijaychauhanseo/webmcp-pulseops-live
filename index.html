@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseOps Live | WebMCP Realtime Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Sora:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+
+    <main class="app-shell">
+      <header class="topbar card">
+        <div>
+          <p class="eyebrow">WebMCP Realtime Use Case</p>
+          <h1>PulseOps Live Incident Room</h1>
+          <p class="subtitle">
+            A real-time operations dashboard where agents can triage incidents and draft updates directly in-page.
+          </p>
+        </div>
+        <div class="status-box">
+          <p id="liveClock" class="live-clock">--:--:--</p>
+          <p class="tiny">Stream: <span id="streamState">LIVE</span></p>
+        </div>
+      </header>
+
+      <section class="kpi-grid">
+        <article class="card kpi">
+          <p class="kpi-label">Open Incidents</p>
+          <p id="kpiOpen" class="kpi-value">0</p>
+        </article>
+        <article class="card kpi">
+          <p class="kpi-label">Resolved Today</p>
+          <p id="kpiResolved" class="kpi-value">0</p>
+        </article>
+        <article class="card kpi">
+          <p class="kpi-label">P95 Latency</p>
+          <p id="kpiP95" class="kpi-value">42 ms</p>
+        </article>
+        <article class="card kpi">
+          <p class="kpi-label">Customer Impact</p>
+          <p id="kpiImpact" class="kpi-value">Low</p>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="card stream-card">
+          <div class="section-head">
+            <h2>Realtime Event Stream</h2>
+            <button id="simulateSpike" class="ghost-btn">Simulate Traffic Spike</button>
+          </div>
+          <ul id="eventStream" class="stream-list"></ul>
+        </article>
+
+        <article class="card tools-card">
+          <h2>Agent Tools</h2>
+          <p class="tiny">
+            Execute from form buttons or from Model Context Tool Inspector.
+          </p>
+
+          <form
+            id="triageForm"
+            toolname="triage_live_incident"
+            tooldescription="Creates and prioritizes a realtime incident in PulseOps, assigning severity and recommended next actions."
+            toolautosubmit
+            novalidate
+          >
+            <h3>Triage Incident</h3>
+            <label>
+              Service
+              <select id="service" name="service" toolparamdescription="System service affected by the incident.">
+                <option value="Checkout API" selected>Checkout API</option>
+                <option value="Auth Gateway">Auth Gateway</option>
+                <option value="Payments">Payments</option>
+                <option value="Search">Search</option>
+              </select>
+            </label>
+
+            <label>
+              Severity
+              <select id="severity" name="severity" toolparamdescription="Incident severity level from Sev-1 to Sev-3.">
+                <option value="Sev-1">Sev-1</option>
+                <option value="Sev-2" selected>Sev-2</option>
+                <option value="Sev-3">Sev-3</option>
+              </select>
+            </label>
+
+            <label>
+              Symptom
+              <input
+                id="symptom"
+                name="symptom"
+                type="text"
+                required
+                minlength="8"
+                placeholder="e.g. Elevated 5xx on checkout"
+                toolparamdescription="Short incident symptom description."
+              />
+            </label>
+
+            <label>
+              Customer Impact
+              <select id="impact" name="impact" toolparamdescription="Expected customer impact level.">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+              </select>
+            </label>
+
+            <button type="submit">Run Triage Tool</button>
+            <p id="triageError" class="error" aria-live="polite"></p>
+          </form>
+
+          <form
+            id="statusForm"
+            toolname="broadcast_status_update"
+            tooldescription="Drafts a realtime customer or internal status update based on current incident context and tone."
+            toolautosubmit
+            novalidate
+          >
+            <h3>Broadcast Update</h3>
+            <label>
+              Audience
+              <select id="audience" name="audience" toolparamdescription="Who receives the status update.">
+                <option value="Customers" selected>Customers</option>
+                <option value="Internal leadership">Internal leadership</option>
+                <option value="Support team">Support team</option>
+              </select>
+            </label>
+
+            <label>
+              Tone
+              <select id="tone" name="tone" toolparamdescription="Communication tone for the status update.">
+                <option value="Calm" selected>Calm</option>
+                <option value="Urgent">Urgent</option>
+                <option value="Technical">Technical</option>
+              </select>
+            </label>
+
+            <label>
+              Latest Facts
+              <textarea
+                id="facts"
+                name="facts"
+                rows="3"
+                required
+                minlength="12"
+                placeholder="e.g. Mitigation in progress, checkout latency improving"
+                toolparamdescription="Latest factual details to include in the status update."
+              ></textarea>
+            </label>
+
+            <button type="submit">Draft Status Update</button>
+            <p id="statusError" class="error" aria-live="polite"></p>
+          </form>
+        </article>
+      </section>
+
+      <section class="card output-card">
+        <div class="section-head">
+          <h2>Tool Output</h2>
+          <p class="tiny">Latest response payload returned by WebMCP tool invocation.</p>
+        </div>
+        <pre id="outputPanel">Waiting for tool invocation...</pre>
+      </section>
+    </main>
+
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>
